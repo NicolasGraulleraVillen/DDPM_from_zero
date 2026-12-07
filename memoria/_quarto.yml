@@ -1,0 +1,28 @@
+project:
+  title: "DDPM from zero"
+  type: default
+
+lang: es
+number-sections: true
+bibliography: referencias.bib
+link-citations: true
+
+format:
+  pdf:
+    toc: true
+    documentclass: article
+    papersize: a4
+    geometry:
+      - top=25mm
+      - bottom=25mm
+      - left=25mm
+      - right=25mm
+    fig-pos: "H"
+
+execute:
+  echo: false
+  warning: false
+  freeze: auto
+
+editor:
+  render-on-save: true
