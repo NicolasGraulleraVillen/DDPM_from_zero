@@ -75,4 +75,8 @@ docs(decisiones): justificar exclusión de formas alternativas
 1. Una rama por tarea, nombrada con el tipo del commit: `feat/dataset`, `exp/cosine`, `docs/eda`…
 2. Commits en la rama siguiendo la convención de arriba.
 3. `git push -u origin <rama>` y abrir un PR contra `main`.
-4. Tras el merge: `git switch main`, `git pull` y borrar la rama (`git branch -d <rama>`).
+4. Hacer merge con **Create a merge commit** (así el `main` local avanza sin divergir). GitHub borra la rama remota solo ("Automatically delete head branches" activado).
+5. En local:
+   - `git switch main` y `git pull`
+   - `git branch -d <rama>` → borra la rama local
+   - `git fetch --prune` → borra la referencia `origin/<rama>`, que ya no existe en GitHub
