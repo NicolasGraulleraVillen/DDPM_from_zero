@@ -1,0 +1,11 @@
+# Entorno solo para renderizar la memoria con Quarto (memoria/venv/).
+# Ligero a propósito: sin torch. La memoria lee resultados ya calculados
+# (CSV, JSON, PNG de results/), no entrena ni muestrea.
+jupyter
+ipykernel
+numpy
+pandas
+matplotlib
+pillow
+tabulate        # pandas.DataFrame.to_markdown() para tablas
+pyyaml          # leer los configs y citarlos en la memoria

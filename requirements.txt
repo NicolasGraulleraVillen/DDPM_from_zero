@@ -1,0 +1,20 @@
+# Entorno del proyecto (venv/ en la raíz).
+# En Windows sin NVIDIA, pip instala torch solo-CPU: suficiente para depurar
+# y para el overfit de un batch. El entrenamiento largo va en Colab (GPU).
+
+# modelo y entrenamiento
+torch
+torchvision
+tqdm
+pyyaml          # leer configs/*.yaml
+
+# datos y figuras
+numpy
+pillow
+matplotlib
+pandas
+seaborn         # lo usa el notebook de EDA
+
+# notebooks
+jupyter
+ipykernel

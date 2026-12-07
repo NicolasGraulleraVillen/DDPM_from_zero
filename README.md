@@ -7,7 +7,7 @@ DDPM_from_zero/
 ├── README.md
 ├── requirements.txt    entorno del proyecto (venv/ en la raíz, ignorado por git)
 ├── docs/               decisiones.md (registro de decisiones para la memoria)
-├── memoria/            memoria en Quarto (.qmd, _quarto.yml, referencias.bib, _freeze/)
+├── memoria/            memoria en Quarto (.qmd, _quarto.yml, _environment, referencias.bib, _freeze/)
 │   └── requirements.txt    entorno solo para renderizar (memoria/venv/, ignorado)
 ├── .gitignore
 ├── configs/            un archivo por experimento (base, cosine, ...)
@@ -28,6 +28,46 @@ DDPM_from_zero/
 ├── results/            solo las figuras ligeras que van al README
 └── checkpoints/        ← ignorada por git
 ```
+
+## Entornos
+
+Dos entornos virtuales (Python 3.14), los dos ignorados por git:
+
+| entorno         | para qué                                  | dependencias                |
+|-----------------|-------------------------------------------|-----------------------------|
+| `venv/`         | código, notebooks, entrenar/muestrear     | `requirements.txt`          |
+| `memoria/venv/` | solo renderizar la memoria con Quarto     | `memoria/requirements.txt`  |
+
+Crear el del proyecto (desde la raíz, en PowerShell):
+
+```powershell
+py -3.14 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Sin GPU NVIDIA, `pip` instala torch solo-CPU: vale para depurar y para el overfit de un batch; el entrenamiento largo va en Colab.
+
+Crear el de la memoria y registrar su kernel de Jupyter (`ddpm-memoria`, el que pide `memoria.qmd`):
+
+```powershell
+py -3.14 -m venv memoria\venv
+memoria\venv\Scripts\python.exe -m pip install -r memoria\requirements.txt
+memoria\venv\Scripts\python.exe -m ipykernel install --user --name ddpm-memoria --display-name "Python (DDPM memoria)"
+```
+
+## Memoria (Quarto)
+
+```powershell
+cd memoria
+quarto render memoria.qmd      # genera memoria.pdf (ignorado por git)
+quarto preview memoria.qmd     # vista previa que se recarga al guardar
+```
+
+- Renderizar **siempre desde `memoria/`**: `memoria/_environment` fija `QUARTO_PYTHON=venv/Scripts/python.exe`, una ruta relativa a esa carpeta. Así no hace falta activar ningún venv.
+- `freeze: auto`: los resultados de los bloques de código se guardan en `_freeze/` (sí va a git) y solo se recalculan si cambia el bloque.
+- La memoria no entrena ni muestrea: lee lo que dejan los scripts en `results/`.
 
 ## Convención de commits
 
