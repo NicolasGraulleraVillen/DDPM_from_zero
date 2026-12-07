@@ -1,0 +1,36 @@
+# datos: nada, salvo el README que explica cómo conseguirlos
+data/*
+!data/README.md
+
+# salidas del entrenamiento
+checkpoints/
+runs/
+*.pt
+*.pth
+
+# zips del dataset
+*.zip
+
+# entornos virtuales (el del proyecto y el de memoria/ para Quarto)
+venv/
+.venv/
+
+# Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Quarto: se versionan las fuentes (.qmd, .bib, _quarto.yml) y _freeze/. pdf de momento
+.quarto/
+**/*.quarto_ipynb*
+memoria/*.pdf 
+memoria/*.tex
+memoria/*_files/
+memoria/*.log
+memoria/*.aux
+
+# editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
