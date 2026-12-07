@@ -67,3 +67,12 @@ docs(decisiones): justificar exclusión de formas alternativas
 - Un commit = un cambio con sentido propio. Si el resumen necesita "y", probablemente son dos commits.
 - Resumen de 50-70 caracteres como mucho.
 - Si un commit cierra una decisión de diseño, anótala también en `docs/decisiones.md`.
+
+## Flujo de ramas
+
+`main` está protegida: solo se cambia mediante pull request.
+
+1. Una rama por tarea, nombrada con el tipo del commit: `feat/dataset`, `exp/cosine`, `docs/eda`…
+2. Commits en la rama siguiendo la convención de arriba.
+3. `git push -u origin <rama>` y abrir un PR contra `main`.
+4. Tras el merge: `git switch main`, `git pull` y borrar la rama (`git branch -d <rama>`).
